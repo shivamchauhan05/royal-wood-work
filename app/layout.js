@@ -21,6 +21,9 @@ export const metadata = {
   },
   description:
     "Custom wooden furniture, kitchens, doors and interiors crafted by hand for your home.",
+   verification: {
+    google: "mq9pijpWZTFlbgYIbfV2VzdT2nDHysU3BmVHgBnFvto",
+  },
 };
 
 export default function RootLayout({ children }) {
