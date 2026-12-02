@@ -1596,3 +1596,26 @@
     height: 210px;
   }
 }
+
+.ownerCaption {
+  margin-top: 14px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ownerCaption strong {
+  display: block;
+  color: var(--ink);
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+.ownerPhoto {
+  aspect-ratio: 3 / 4;
+}
+
+.ownerPhoto img {
+  object-position: top center;
+}

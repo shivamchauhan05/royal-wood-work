@@ -1,6 +1,5 @@
 import { contact } from "@/app/data/site";
-
-const BREVO_ENDPOINT = "https://api.brevo.com/v3/smtp/email";
+import nodemailer from "nodemailer";
 
 function escapeHtml(value) {
   return String(value)
@@ -35,8 +34,9 @@ export async function POST(request) {
     );
   }
 
-  const apiKey = process.env.BREVO_API_KEY;
-  if (!apiKey) {
+  const smtpUser = process.env.BREVO_SMTP_USER;
+  const smtpKey = process.env.BREVO_SMTP_KEY;
+  if (!smtpUser || !smtpKey) {
     return Response.json(
       {
         ok: false,
@@ -92,35 +92,24 @@ export async function POST(request) {
   ].join("\n");
 
   try {
-    const response = await fetch(BREVO_ENDPOINT, {
-      method: "POST",
-      headers: {
-        accept: "application/json",
-        "content-type": "application/json",
-        "api-key": apiKey,
+    const transporter = nodemailer.createTransport({
+      host: process.env.BREVO_SMTP_HOST || "smtp-relay.brevo.com",
+      port: Number(process.env.BREVO_SMTP_PORT) || 587,
+      secure: String(process.env.BREVO_SMTP_SECURE) === "true",
+      auth: {
+        user: smtpUser,
+        pass: smtpKey,
       },
-      body: JSON.stringify({
-        sender: { name: senderName, email: senderEmail },
-        to: [{ email: toEmail, name: "Royal Wood Work" }],
-        subject: `New enquiry from ${name} - ${service}`,
-        htmlContent,
-        textContent,
-      }),
     });
 
-    if (!response.ok) {
-      const detail = await response.text();
-      console.error("Brevo send failed:", response.status, detail);
-
-      return Response.json(
-        {
-          ok: false,
-          error:
-            "We could not send your enquiry right now. Please try again or call us.",
-        },
-        { status: 502 }
-      );
-    }
+    await transporter.sendMail({
+      from: `"${senderName}" <${senderEmail}>`,
+      to: toEmail,
+      replyTo: senderEmail,
+      subject: `New enquiry from ${name} - ${service}`,
+      html: htmlContent,
+      text: textContent,
+    });
 
     return Response.json({ ok: true });
   } catch (error) {

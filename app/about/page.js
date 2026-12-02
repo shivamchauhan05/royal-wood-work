@@ -160,23 +160,43 @@ export default function AboutPage() {
 
       <section className={styles.sectionAlt}>
         <div className={styles.container}>
-          <SectionHeading
-            eyebrow="Who we are"
-            title="Who We Are"
-            description="At Royal Wood Work, we focus on creating customized furniture rather than simply selling ready-made products."
-          />
-          <p className={styles.bodyText}>
-            We understand that every customer has different preferences, room
-            sizes, storage requirements, and budgets. That is why we plan and
-            manufacture furniture according to individual needs.
-          </p>
-          <p className={styles.bodyText}>
-            Whether you are designing a new home, upgrading your bedroom,
-            renovating your kitchen, or setting up an office, we help you get
-            furniture made according to your available space and preferred
-            design. Our goal is to make furniture planning and manufacturing
-            simple, convenient, and reliable for our customers.
-          </p>
+          <div className={styles.detailGrid}>
+            <div>
+              <SectionHeading
+                eyebrow="Who we are"
+                title="Who We Are"
+                description="At Royal Wood Work, we focus on creating customized furniture rather than simply selling ready-made products."
+              />
+              <p className={styles.bodyText}>
+                We understand that every customer has different preferences,
+                room sizes, storage requirements, and budgets. That is why we
+                plan and manufacture furniture according to individual needs.
+              </p>
+              <p className={styles.bodyText}>
+                Whether you are designing a new home, upgrading your bedroom,
+                renovating your kitchen, or setting up an office, we help you
+                get furniture made according to your available space and
+                preferred design. Our goal is to make furniture planning and
+                manufacturing simple, convenient, and reliable for our
+                customers.
+              </p>
+            </div>
+            <div>
+              <div className={`${styles.photoSingle} ${styles.ownerPhoto}`}>
+                <Image
+                  src="/images/kadir-image.jpeg"
+                  alt="Kadir, owner of Royal Wood Work"
+                  fill
+                  unoptimized
+                  sizes="(max-width: 760px) 100vw, 45vw"
+                />
+              </div>
+              <p className={styles.ownerCaption}>
+                <strong>Kadir</strong>
+                <span>Owner, Royal Wood Work</span>
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
