@@ -3,6 +3,7 @@ export const navLinks = [
   { label: "Services", href: "/services", dropdown: true },
   { label: "Our Story", href: "/about" },
   { label: "Why Us", href: "/why-us" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact Us", href: "/contact" },
 ];
 
